@@ -3,9 +3,10 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Globalbanner from "@/component/global/banner";
-import ProjectGallery from "@/component/projects/ProjectGallery";
+
 import { getProject } from "@/lib/projects";
 import { formatPrice, statusBadgeClass, whatsappLink } from "@/lib/format";
+import ProjectGallery from "@/component/projects/ProjectGallery";
 
 export const dynamic = "force-dynamic";
 

@@ -12,7 +12,7 @@ import blg2 from "@/assets/home/blg2.webp";
 import blg3 from "@/assets/home/blg3.webp";
 import mission from "@/assets/home/mission.webp";
 import vision from "@/assets/home/vision.webp";
-import value from "@/assets/home/value.webp";
+import value from "@/assets/home/values.webp";
 
 
 export { logo, banner1, banner2, banner3, choose1, choose2, choose3, choose4, allbg, blg1, blg2, blg3, mission, vision, value };

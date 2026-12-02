@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 import { MotionConfig, motion, type Variants } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
@@ -16,7 +16,7 @@ interface Post {
   date: string; // ISO, e.g. 2026-10-12
   title: string;
   excerpt: string;
-  image: string;
+  image: StaticImageData;
 }
 
 
