@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Globalbanner from "@/component/global/banner";
 import type { ProjectDTO } from "@/types/project";
+import { formatPrice } from "@/lib/format";
 
 export default function AdminDashboard() {
   const router = useRouter();
@@ -61,7 +62,13 @@ export default function AdminDashboard() {
       <section className="mx-auto max-w-6xl px-4 py-8 sm:py-12">
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-bold text-gray-900">Projects ({projects.length})</h1>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
+            <Link
+              href="/admin/dashboard/filters"
+              className="rounded-lg border border-indigo-200 bg-white px-4 py-2.5 font-medium text-indigo-700 transition hover:bg-indigo-50"
+            >
+              Manage Filters
+            </Link>
             <Link
               href="/admin/dashboard/new"
               className="rounded-lg bg-indigo-600 px-4 py-2.5 font-medium text-white transition hover:bg-indigo-700"
@@ -101,7 +108,12 @@ export default function AdminDashboard() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-2 text-xs text-gray-400">{p.images.length} image(s)</p>
+                <p className="mt-2 text-xs text-gray-500">
+                  {[p.location?.label, p.category?.label, p.status?.label, p.starting_price ? formatPrice(p.starting_price) : null]
+                    .filter(Boolean)
+                    .join(" · ") || "Filter details baaki hain (Edit karo)"}
+                </p>
+                <p className="mt-1 text-xs text-gray-400">{p.images.length} image(s)</p>
 
                 <div className="mt-4 flex gap-2">
                   <Link

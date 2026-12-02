@@ -1,4 +1,5 @@
 "use client";
+
 import React, { useEffect, useRef, useState } from "react";
 import type { Swiper as SwiperType } from "swiper";
 import {
@@ -14,10 +15,13 @@ import {
 import { Swiper, SwiperSlide } from "swiper/react";
 import { EffectFade } from "swiper/modules";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import Image, { type StaticImageData } from "next/image";
 
 import "swiper/css";
 import "swiper/css/effect-fade";
+import { banner1, banner2, banner3 } from "@/assets";
 
+const MotionImage = motion.create(Image);
 
 const AUTOPLAY_MS = 6500;
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -27,7 +31,7 @@ interface Slide {
   label: string;
   lines: string[];
   description: string;
-  image: string;
+  image: StaticImageData;
   stat: { value: number; label: string };
 }
 
@@ -38,18 +42,16 @@ const slides: Slide[] = [
     lines: ["Creating Spaces That Feel Like Home"],
     description:
       "From residential properties to commercial spaces, we help you find the right property to match your needs, preferences and future plans.",
-    image:
-      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop",
+    image: banner1,
     stat: { value: 260, label: "Successful Projects And Counting" },
   },
   {
     id: 2,
     label: "Best Property",
-    lines: ["Property Opportunities With Purpose"],
+    lines: ["Discover Properties With Potential"],
     description:
       "We focus on identifying suitable residential plots, agricultural land and investment opportunities through clear information and personalised guidance.",
-    image:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2000&auto=format&fit=crop",
+    image: banner2,
     stat: { value: 18, label: "Design Awards Won" },
   },
   {
@@ -58,8 +60,7 @@ const slides: Slide[] = [
     lines: ["Making Property Decisions Simpler"],
     description:
       "Whether you are buying, selling or investing, we provide assistance at every step to help you make informed and confident property decisions.",
-    image:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2000&auto=format&fit=crop",
+    image: banner3,
     stat: { value: 12, label: "Years Of Studio Experience" },
   },
 ];
@@ -90,7 +91,6 @@ const fadeUp: Variants = {
 /* ------------------------------------------------------------------ */
 /*  Small pieces                                                       */
 /* ------------------------------------------------------------------ */
-/* Outline pill + gold circle that spins its arrow on hover */
 function CounselButton(): React.JSX.Element {
   return (
     <a
@@ -99,9 +99,7 @@ function CounselButton(): React.JSX.Element {
     >
       <span className="absolute inset-0 origin-left scale-x-0 bg-amber-600/15 transition-transform duration-500 ease-out group-hover:scale-x-100" />
       <span className="relative">Take Counsel</span>
-      <span
-        className="relative flex h-9 w-9 items-center justify-center rounded-full text-white transition-transform duration-500 group-hover:rotate-45 group-hover:scale-110 bg-amber-600"
-      >
+      <span className="relative flex h-9 w-9 items-center justify-center rounded-full bg-amber-600 text-white transition-transform duration-500 group-hover:rotate-45 group-hover:scale-110">
         <ArrowUpRight className="h-4 w-4" />
       </span>
     </a>
@@ -110,16 +108,24 @@ function CounselButton(): React.JSX.Element {
 
 function CountUp({ to, play }: { to: number; play: boolean }) {
   const [n, setN] = useState(0);
+
   useEffect(() => {
-    if (!play) return;
+    if (!play) {
+      setN(to);
+      return;
+    }
+
+    setN(0);
     const controls = animate(0, to, {
       duration: 1.8,
       delay: 0.7,
       ease: "easeOut",
       onUpdate: (v) => setN(Math.round(v)),
     });
+
     return () => controls.stop();
   }, [to, play]);
+
   return <>{n}+</>;
 }
 
@@ -134,10 +140,12 @@ const Banner: React.FC = () => {
   const slide = slides[active];
   const next = slides[(active + 1) % slides.length];
 
- 
   useEffect(() => {
     if (reduce) return;
-    const t = window.setTimeout(() => swiperRef.current?.slideNext(), AUTOPLAY_MS);
+    const t = window.setTimeout(() => {
+      swiperRef.current?.slideNext();
+    }, AUTOPLAY_MS);
+
     return () => window.clearTimeout(t);
   }, [active, reduce]);
 
@@ -177,15 +185,21 @@ const Banner: React.FC = () => {
           className="h-full w-full"
         >
           {slides.map((s) => (
-            <SwiperSlide key={s.id} className="h-full w-full">
+            <SwiperSlide key={s.id} className="relative h-full w-full overflow-hidden">
               {({ isActive }) => (
-                <motion.img
+                <MotionImage
                   src={s.image}
-                  alt=""
-                  className="h-full w-full object-cover"
+                  alt={s.lines.join(" ")}
+                  fill
+                  priority={s.id === 1}
+                  sizes="100vw"
+                  className="object-cover"
                   initial={false}
-                  animate={{ scale: reduce ? 1.05 : isActive ? 1.04 : 1.2 }}
-                  transition={{ duration: isActive ? AUTOPLAY_MS / 1000 + 1.5 : 1.4, ease: "easeOut" }}
+                  animate={{ scale: reduce ? 1.05 : isActive ? 1.04 : 1.16 }}
+                  transition={{
+                    duration: isActive ? AUTOPLAY_MS / 1000 + 1.5 : 1.4,
+                    ease: "easeOut",
+                  }}
                 />
               )}
             </SwiperSlide>
@@ -215,7 +229,10 @@ const Banner: React.FC = () => {
 
             <h1 className="text-[44px] font-bold leading-[1.02] tracking-[-0.03em] sm:text-7xl lg:text-[104px]">
               {slide.lines.map((line) => (
-                <span key={line} className="block overflow-hidden -mt-[0.1em] pt-[0.1em] -mb-[0.22em] pb-[0.22em]">
+                <span
+                  key={line}
+                  className="-mt-[0.1em] -mb-[0.22em] block overflow-hidden pt-[0.1em] pb-[0.22em]"
+                >
                   <motion.span variants={maskLine} className="block">
                     {line}
                   </motion.span>
@@ -244,17 +261,21 @@ const Banner: React.FC = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.9, ease: EASE }}
           whileHover={reduce ? undefined : { y: -8 }}
-          className="group relative h-[180px] w-[170px] overflow-hidden rounded-[26px] border border-white/15 bg-gradient-to-b from-white/10 via-black/40 to-black/70 p-5 backdrop-blur-xl transition-colors duration-500 hover:border-amber-600/60"
+          className="group relative flex h-[180px] w-[170px] flex-col justify-between overflow-hidden rounded-[26px] border border-white/15 bg-gradient-to-b from-white/10 via-black/40 to-black/70 p-5 backdrop-blur-xl transition-colors duration-500 hover:border-amber-600/60"
         >
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full opacity-0 blur-2xl transition-opacity duration-700 group-hover:opacity-40 bg-amber-600"
+            className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-amber-600 opacity-0 blur-2xl transition-opacity duration-700 group-hover:opacity-40"
           />
-          <p className="relative text-[34px] font-bold leading-none tracking-tight">
-            <CountUp key={slide.id} to={slide.stat.value} play={!reduce} />
-          </p>
-          <p className="relative mt-3 text-[12px] leading-snug text-white/80">{slide.stat.label}</p>
-          <ul className="relative mt-5 space-y-0.5 text-[11px] font-semibold">
+          <div>
+            <p className="relative text-[34px] font-bold leading-none tracking-tight">
+              <CountUp key={slide.id} to={slide.stat.value} play={!reduce} />
+            </p>
+            <p className="relative mt-3 text-[12px] leading-snug text-white/80">
+              {slide.stat.label}
+            </p>
+          </div>
+          <ul className="relative space-y-0.5 text-[11px] font-semibold">
             {specs.map((s) => (
               <li key={s} className="transition-transform duration-300 hover:translate-x-1">
                 {s}
@@ -264,6 +285,7 @@ const Banner: React.FC = () => {
         </motion.div>
 
         <motion.button
+          type="button"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1.05, ease: EASE }}
@@ -272,21 +294,21 @@ const Banner: React.FC = () => {
           className="group relative h-[180px] w-[170px] overflow-hidden rounded-[26px] border border-white/20 shadow-2xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
           <AnimatePresence mode="popLayout">
-            <motion.img
+            <MotionImage
               key={next.id}
               src={next.image}
-              alt=""
+              alt={next.lines.join(" ")}
+              fill
+              sizes="170px"
               initial={{ opacity: 0, scale: 1.15 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.9, ease: EASE }}
-              className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+              className="object-cover transition-transform duration-700 group-hover:scale-110"
             />
           </AnimatePresence>
-          <span className="absolute inset-0 bg-black/10 transition-colors duration-500 group-hover:bg-black/40" />
-          <span
-            className="absolute right-3 top-3 flex h-9 w-9 scale-50 items-center justify-center rounded-full text-neutral-950 opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100 bg-amber-600"
-          >
+          <span className="pointer-events-none absolute inset-0 bg-black/10 transition-colors duration-500 group-hover:bg-black/40" />
+          <span className="pointer-events-none absolute right-3 top-3 flex h-9 w-9 scale-50 items-center justify-center rounded-full bg-amber-600 text-neutral-950 opacity-0 transition-all duration-500 group-hover:scale-100 group-hover:opacity-100">
             <ArrowUpRight className="h-4 w-4" />
           </span>
         </motion.button>
@@ -297,6 +319,7 @@ const Banner: React.FC = () => {
         {slides.map((s, i) => (
           <button
             key={s.id}
+            type="button"
             onClick={() => swiperRef.current?.slideToLoop(i)}
             aria-label={`Go to slide ${i + 1}`}
             className="group relative h-6 w-14 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
@@ -318,24 +341,24 @@ const Banner: React.FC = () => {
       </div>
 
       {/* ---------- Scroll button ---------- */}
-      <motion.a
-        href="#next-section"
-        aria-label="Scroll to next section"
-        initial={{ opacity: 0, scale: 0.6 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.8, delay: 1.3, ease: EASE }}
-        className="group absolute bottom-10 left-1/2 z-30 -translate-x-1/2"
-      >
-        <span className="absolute inset-0 animate-ping rounded-full bg-white/30 [animation-duration:2.6s]" />
-        <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-white text-amber-600 shadow-xl transition-colors duration-500 group-hover:bg-amber-600 group-hover:text-white">
+      <div className="absolute bottom-10 left-1/2 z-30 -translate-x-1/2">
+        <motion.a
+          href="#next-section"
+          aria-label="Scroll to next section"
+          initial={{ opacity: 0, scale: 0.6 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 1.3, ease: EASE }}
+          className="group relative flex h-11 w-11 items-center justify-center rounded-full bg-white text-amber-600 shadow-xl transition-colors duration-500 hover:bg-amber-600 hover:text-white"
+        >
+          <span className="pointer-events-none absolute inset-0 animate-ping rounded-full bg-white/30 [animation-duration:2.6s]" />
           <motion.span
             animate={reduce ? undefined : { y: [0, 4, 0] }}
             transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
           >
             <ArrowDown className="h-4 w-4" />
           </motion.span>
-        </span>
-      </motion.a>
+        </motion.a>
+      </div>
     </section>
   );
 };

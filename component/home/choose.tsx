@@ -2,6 +2,8 @@
 import React, { useEffect, useState } from "react";
 import { MotionConfig, motion, useReducedMotion, type Variants } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { choose1, choose2, choose3, choose4 } from "@/assets";
+import Image, { StaticImageData } from "next/image";
 
 /* ------------------------------------------------------------------ */
 /*  Content (edit copy and images here)                                */
@@ -12,7 +14,7 @@ const AUTO_MS = 5500;
 interface Reason {
   title: string;
   description: string;
-  image: string;
+  image: StaticImageData;
 }
 
 const reasons: Reason[] = [
@@ -21,28 +23,28 @@ const reasons: Reason[] = [
     description:
       "We understand your requirements, budget and preferences to help you identify suitable property options.",
     image:
-      "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=1600&auto=format&fit=crop",
+      choose1,
   },
   {
     title: "Transparent Communication",
     description:
       "We provide clear information about property details, pricing and available opportunities to support informed decisions.",
     image:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1600&auto=format&fit=crop",
+      choose2,
   },
   {
     title: "Diverse Property Opportunities",
     description:
       "From residential plots to agricultural land, we help you explore different real estate options.",
     image:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1600&auto=format&fit=crop",
+      choose3,
   },
   {
     title: "Dedicated Customer Support",
     description:
       "Our team assists you throughout your property journey, from the initial enquiry to the next steps.",
     image:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop",
+      choose4,
   },
 ];
 
@@ -185,7 +187,7 @@ const WhyChooseUs: React.FC = () => {
               >
                 {reasons.map((r, i) => (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <Image
                     key={r.title}
                     src={r.image}
                     alt={i === active ? r.title : ""}

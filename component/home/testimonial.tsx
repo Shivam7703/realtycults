@@ -31,43 +31,43 @@ interface Review {
 
 const reviews: Review[] = [
   {
-    name: "Client 1",
+    name: "Shekhar Kumar",
     rating: 5,
     color: "bg-indigo-600",
     text: "I had a good experience with RealtyCults while looking for a suitable property. The team understood my requirements, shared relevant options and helped me make a well-informed decision. Their communication was clear, and the overall process was smooth. I appreciate their professional approach and support.",
   },
   {
-    name: "Client 2",
+    name: "R. K. Singh",
     rating: 5,
     color: "bg-teal-600",
     text: "Finding the right residential plot can be confusing, but RealtyCults made the process much easier. They explained the available options, pricing and important details patiently. I liked that they focused on understanding my needs rather than rushing the decision. Overall, a very positive experience.",
   },
   {
-    name: "Client 3",
+    name: "Priya Sharma",
     rating: 5,
     color: "bg-rose-600",
     text: "I was exploring agricultural land investment opportunities and needed proper guidance. RealtyCults helped me understand different options and important factors to consider before making a decision. The team was approachable, responsive and helpful throughout the discussion. I would definitely recommend their services.",
   },
   {
-    name: "Client 4",
+    name: "Jayesh Patel",
     rating: 5,
     color: "bg-purple-600",
     text: "What I liked most about RealtyCults was their professional communication and attention to customer requirements. They provided useful property information and answered my questions without making things complicated. Their support helped me understand the buying process better. A reliable team to connect with for real estate assistance.",
   },
   {
-    name: "Client 5",
+    name: "Anita Gupta",
     rating: 5,
     color: "bg-sky-700",
     text: "My experience with RealtyCults was quite satisfying. The team helped me shortlist properties according to my preferred location and budget. They were patient with my questions and provided the necessary information at every step. Their customer-focused approach made the entire experience comfortable.",
   },
   {
-    name: "Client 6",
+    name: "Sunil Verma",
     rating: 5,
     color: "bg-emerald-700",
     text: "I approached RealtyCults to understand property investment opportunities, and the discussion was genuinely helpful. They explained the importance of location, pricing and future considerations before making a property decision. I appreciate their transparent communication and willingness to guide customers properly.",
   },
   {
-    name: "Client 7",
+    name: "Meera Desai",
     rating: 5,
     color: "bg-orange-700",
     text: "RealtyCults made my property search more organised and convenient. From understanding my requirements to discussing suitable options, the team remained supportive and professional. Their guidance helped me compare different possibilities and make a more confident decision. A good experience overall.",

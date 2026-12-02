@@ -1,8 +1,9 @@
 "use client";
 import React, { useState } from "react";
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 import { MotionConfig, motion, type Variants } from "framer-motion";
 import { Eye, Gem, Target } from "lucide-react";
+import { mission, value, vision } from "@/assets";
 
 /* ------------------------------------------------------------------ */
 /*  Content (edit copy and images here)                                */
@@ -14,7 +15,7 @@ interface Pillar {
   number: string;
   title: string;
   icon: React.ComponentType<{ className?: string }>;
-  image: string;
+  image: StaticImageData;
   summary?: string;
   values?: { title: string; text: string }[];
 }
@@ -26,7 +27,7 @@ const pillars: Pillar[] = [
     title: "Our Mission",
     icon: Target,
     image:
-      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1600&auto=format&fit=crop",
+      mission,
     summary:
       "Our mission is to simplify property decisions by connecting buyers with suitable real estate opportunities. We aim to provide clear information, personalized guidance, and dependable support throughout the property search process.",
   },
@@ -36,7 +37,7 @@ const pillars: Pillar[] = [
     title: "Our Vision",
     icon: Eye,
     image:
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1600&auto=format&fit=crop",
+      vision,
     summary:
       "Our vision is to become a trusted name in real estate by building lasting relationships, promoting transparent practices and helping people make confident property decisions.",
   },
@@ -46,7 +47,7 @@ const pillars: Pillar[] = [
     title: "Our Values",
     icon: Gem,
     image:
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1600&auto=format&fit=crop",
+      value,
     values: [
       { title: "Integrity", text: "We believe in honest dealings and responsible property guidance." },
       { title: "Transparency", text: "We share clear information about property details, pricing and available opportunities." },

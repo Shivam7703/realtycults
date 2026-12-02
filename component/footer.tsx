@@ -1,8 +1,10 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { MotionConfig, motion, type Variants } from "framer-motion";
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { logo } from "@/assets";
 
 /* ------------------------------------------------------------------ */
 /*  Content (edit brand, links and contact details here)               */
@@ -111,23 +113,9 @@ const fadeUp: Variants = {
 /*  Pieces                                                             */
 /* ------------------------------------------------------------------ */
 const Logo: React.FC = () => (
-    <Link href="/" className="group inline-flex items-center gap-2.5" aria-label={`${BRAND} home`}>
-        <svg
-            width="30"
-            height="30"
-            viewBox="0 0 32 32"
-            fill="none"
-            aria-hidden="true"
-            className="text-amber-600"
-        >
-            <path d="M16 3 4 9.5 16 16l12-6.5L16 3Z" fill="currentColor" />
-            <path d="M4 15.5 16 22l12-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" />
-            <path d="M4 21.5 16 28l12-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" opacity=".55" />
-        </svg>
-        <span className="text-[28px] font-semibold tracking-tight text-white transition-transform duration-500 group-hover:translate-x-0.5">
-            {BRAND}
-        </span>
-    </Link>
+   <Link href="/" className="" aria-label="RealtyCults home">
+    <Image src={logo} alt="RealtyCults"   className=" max-w-56 w-[70vw] object-contain"/>
+  </Link>
 );
 
 const ColumnTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => (

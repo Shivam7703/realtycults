@@ -4,10 +4,9 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { ChevronDown, Grid, Phone, Search, X } from "lucide-react";
+import Image from "next/image";
+import { logo } from "@/assets";
 
-/* ------------------------------------------------------------------ */
-/*  Data                                                               */
-/* ------------------------------------------------------------------ */
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 interface SubItem {
@@ -46,15 +45,8 @@ const PHONE_HREF = "tel:+919205999692";
 /*  Small pieces                                                       */
 /* ------------------------------------------------------------------ */
 const Logo: React.FC = () => (
-  <Link href="/" className="group flex items-center gap-2.5" aria-label="RealtyCults home">
-    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true" className="text-amber-600">
-      <path d="M16 3 4 9.5 16 16l12-6.5L16 3Z" fill="currentColor" />
-      <path d="M4 15.5 16 22l12-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" />
-      <path d="M4 21.5 16 28l12-6.5" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" opacity=".55" />
-    </svg>
-    <span className="text-[28px] font-semibold tracking-tight text-white transition-transform duration-500 group-hover:translate-x-0.5">
-      RealtyCults
-    </span>
+  <Link href="/" className="" aria-label="RealtyCults home">
+    <Image src={logo} alt="RealtyCults"   className=" max-w-32 w-[28vw] object-contain"/>
   </Link>
 );
 

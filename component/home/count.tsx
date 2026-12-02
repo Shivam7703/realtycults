@@ -10,6 +10,8 @@ import {
   useTransform,
   type Variants,
 } from "framer-motion";
+import { banner1 } from "@/assets";
+import Image from "next/image";
 
 /* ------------------------------------------------------------------ */
 /*  Content (edit numbers and copy here)                               */
@@ -17,7 +19,7 @@ import {
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const BG_IMAGE =
-  "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2400&auto=format&fit=crop";
+  banner1;
 
 interface Stat {
   /** where the count starts (use a nearby year for years so it doesn't count from 0) */
@@ -164,7 +166,7 @@ const Counter: React.FC = () => {
           className="absolute inset-x-0 -inset-y-[10%]"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={BG_IMAGE} alt="" className="h-full w-full object-cover" />
+          <Image src={BG_IMAGE} alt="" className="h-full w-full object-cover" />
         </motion.div>
         <div className="pointer-events-none absolute inset-0 bg-neutral-950/55" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-neutral-950/50 via-transparent to-neutral-950" />

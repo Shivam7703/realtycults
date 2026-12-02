@@ -1,3 +1,5 @@
+import { blg1, blg2, blg3 } from "@/assets";
+
 export const blogData = [
   {
     id: "blog-1",
@@ -9,7 +11,7 @@ export const blogData = [
     date: "Oct 12, 2026",
     readTime: "6 min read",
     image:
-      "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1600&auto=format&fit=crop",
+      blg1,
     slug: "things-to-check-before-buying-a-residential-plot",
     content: `
       <h1>Five Important Things To Check Before Buying A Residential Plot</h1>
@@ -222,7 +224,7 @@ export const blogData = [
     date: "Sep 28, 2026",
     readTime: "7 min read",
     image:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1600&auto=format&fit=crop",
+      blg2,
     slug: "how-to-identify-the-right-location-for-property-investment",
     content: `
       <h1>How To Identify The Right Location For Your Property Investment</h1>
@@ -478,7 +480,7 @@ export const blogData = [
   date: "Sep 10, 2026",
   readTime: "8 min read",
   image:
-    "https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=1600&auto=format&fit=crop",
+    blg3,
   slug: "what-to-know-before-investing-in-agricultural-land",
   content: `
     <h1>What To Know Before Investing In Agricultural Land</h1>
