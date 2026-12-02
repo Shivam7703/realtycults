@@ -1,13 +1,13 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { mission } from '@/assets';
+import { banner3, mission } from '@/assets';
 
 function Globalbanner({title , slug}: {title: string , slug: string}) {
   return (
     <section className='relative w-full h-full'>
        <Image
-                src={mission}
+                src={banner3}
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
