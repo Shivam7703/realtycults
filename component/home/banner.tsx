@@ -42,7 +42,7 @@ const slides: Slide[] = [
     lines: ["Creating Spaces That Feel Like Home"],
     description:
       "From residential properties to commercial spaces, we help you find the right property to match your needs, preferences and future plans.",
-    image: banner1,
+    image: banner3,
     stat: { value: 260, label: "Successful Projects And Counting" },
   },
   {
@@ -60,7 +60,7 @@ const slides: Slide[] = [
     lines: ["Making Property Decisions Simpler"],
     description:
       "Whether you are buying, selling or investing, we provide assistance at every step to help you make informed and confident property decisions.",
-    image: banner3,
+    image: banner1,
     stat: { value: 12, label: "Years Of Studio Experience" },
   },
 ];

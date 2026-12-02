@@ -142,11 +142,11 @@ export default async function BlogDetailPage({ params }: PageProps) {
         <div className="mx-auto max-w-[1500px] px-6 lg:px-14">
           <div className="max-w-4xl">
             <Link
-              href="/blogData"
+              href="/blogs"
               className="group mb-8 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-neutral-600 transition-colors duration-300 hover:text-amber-600"
             >
               <LuArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
-              Back to all blogData
+              Back to all blogs
             </Link>
 
             {/* Category Pill */}
