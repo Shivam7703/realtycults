@@ -6,13 +6,13 @@ import { banner3, mission } from '@/assets';
 function Globalbanner({title , slug}: {title: string , slug: string}) {
   return (
     <section className='relative w-full h-full'>
-       <Image
-                src={banner3}
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
-                className=" object-cover absolute inset-0 -z-10 h-full w-full"
-              />
+      <Image
+  src={banner3}
+  alt="Banner"
+  fill
+  sizes="100vw"
+  className="object-cover -z-10"
+/>
               <div className="bg-black/70 w-full min-h-96 flex items-center flex-col  justify-center p-4">
                 <h2 className="text-white text-3xl leading-normal  md:text-6xl font-bold text-center max-w-4xl md:line-clamp-1 pb-2 line-clamp-2">
                   {title}

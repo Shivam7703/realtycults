@@ -124,9 +124,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
     },
   };
 
-  return (
-    <main className="min-h-screen text-neutral-900">
-
+  return (<>
       {/* JSON-LD SEO */}
       <script
         type="application/ld+json"
@@ -136,9 +134,10 @@ export default async function BlogDetailPage({ params }: PageProps) {
       />
             <Globalbanner title={blog.title} slug={blog.title} />
 
+    <main className="min-h-screen bg-white text-neutral-900">
 
       {/* Blog Hero Header */}
-      <section className="relative overflow-hidden bg-white pb-10 pt-12 md:pt-16 lg:pb-14">
+      <section className="relative overflow-hidden  pb-10 pt-12 md:pt-16 lg:pb-14">
         <div className="mx-auto max-w-[1500px] px-6 lg:px-14">
           <div className="max-w-4xl">
             <Link
@@ -199,8 +198,8 @@ export default async function BlogDetailPage({ params }: PageProps) {
       </section>
 
       {/* Featured Image */}
-      <section className="mx-auto max-w-[1500px] px-6 lg:px-14">
-        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[28px] bg-neutral-100 shadow-[0_30px_70px_-40px_rgba(0,0,0,0.3)] md:aspect-[21/9]">
+      <section className="mx-auto max-w-375 px-6 lg:px-14">
+        <div className="relative aspect-video w-full overflow-hidden rounded-[28px] bg-neutral-100 shadow-[0_30px_70px_-40px_rgba(0,0,0,0.3)] md:aspect-21/9">
           <Image
             src={blog.image}
             alt={blog.title}
@@ -214,7 +213,7 @@ export default async function BlogDetailPage({ params }: PageProps) {
       </section>
 
       {/* Main Content + Sticky Sidebar */}
-      <section className="mx-auto max-w-[1500px] px-6 py-14 md:py-20 lg:px-14">
+      <section className="mx-auto max-w-375 px-6 py-14 md:py-20 lg:px-14">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Article Body */}
           <article className="min-w-0 lg:col-span-8">
@@ -500,6 +499,6 @@ export default async function BlogDetailPage({ params }: PageProps) {
           </div>
         </section>
       )}
-    </main>
+    </main></>
   );
 }
