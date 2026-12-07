@@ -8,6 +8,7 @@ const nextConfig: NextConfig = {
         protocol: "https",
         hostname: "images.unsplash.com",
       },
+       { protocol: "https", hostname: "https://realtycults.com/", pathname: "/projects/**" },
     ],
   },
 
@@ -16,15 +17,6 @@ const nextConfig: NextConfig = {
   },
 
   cacheComponents: false,
-
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
 };
 
 export default nextConfig;
