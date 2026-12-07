@@ -43,11 +43,11 @@ export const POST = handle(async (req) => {
   if (locationId === null) throw new HttpError(422, 'location_id required');
   if (categoryId === null) throw new HttpError(422, 'category_id required');
   if (statusId === null) throw new HttpError(422, 'status_id required');
-  if (price === null) throw new HttpError(422, 'starting_price required (rupees me)');
-  if (sizeIds.length < 1) throw new HttpError(422, 'size_ids required (kam se kam 1)');
+  if (price === null) throw new HttpError(422, 'starting_price required (in rupees)');
+  if (sizeIds.length < 1) throw new HttpError(422, 'size_ids required (at least 1)');
   if (!developer) throw new HttpError(422, 'developer_name required');
   if (files.length < 1 || files.length > MAX_IMAGES) {
-    throw new HttpError(422, `1 se ${MAX_IMAGES} images upload karein`);
+    throw new HttpError(422, `Upload 1 to ${MAX_IMAGES} images`);
   }
 
   await assertOptionTypes([

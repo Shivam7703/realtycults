@@ -26,13 +26,13 @@ export const csv = (s: unknown): string[] =>
 
 export const toCsv = (s: unknown): string => csv(s).join(',');
 
-/** Login cookie YA x-api-key header, dono me se ek chalega */
+/** Either login cookie OR x-api-key header will work */
 export function requireAuth(req: NextRequest): void {
   const key = process.env.API_KEY;
   const headerOk: boolean = !!key && req.headers.get('x-api-key') === key;
   const cookieOk: boolean = verifySessionToken(req.cookies.get(COOKIE_NAME)?.value);
   if (!headerOk && !cookieOk) {
-    throw new HttpError(401, 'Unauthorized: login karein ya x-api-key bhejein');
+    throw new HttpError(401, 'Unauthorized: please log in or send x-api-key');
   }
 }
 
@@ -67,10 +67,10 @@ export async function saveImages(files: File[]): Promise<string[]> {
   const saved: string[] = [];
   try {
     for (const f of files) {
-      if (f.size > MAX_IMAGE_SIZE) throw new HttpError(422, 'Har image 5MB se chhoti honi chahiye');
+      if (f.size > MAX_IMAGE_SIZE) throw new HttpError(422, 'Each image must be smaller than 5MB');
       const buf = Buffer.from(await f.arrayBuffer());
       const ext = detectExt(buf);
-      if (!ext) throw new HttpError(422, 'Sirf JPG, PNG ya WEBP images allowed hain');
+      if (!ext) throw new HttpError(422, 'Only JPG, PNG, or WEBP images are allowed');
       const name = `${crypto.randomUUID()}.${ext}`;
       await fs.writeFile(path.join(dir, name), buf);
       saved.push(name);
@@ -82,11 +82,11 @@ export async function saveImages(files: File[]): Promise<string[]> {
   return saved;
 }
 
-/** PDF brochure save karta hai, file ka naam return karta hai */
+/** Saves PDF brochure and returns the file name */
 export async function saveBrochure(file: File): Promise<string> {
-  if (file.size > MAX_BROCHURE_SIZE) throw new HttpError(422, 'Brochure 10MB se chhoti honi chahiye');
+  if (file.size > MAX_BROCHURE_SIZE) throw new HttpError(422, 'Brochure must be smaller than 10MB');
   const buf = Buffer.from(await file.arrayBuffer());
-  if (buf.subarray(0, 4).toString() !== '%PDF') throw new HttpError(422, 'Brochure sirf PDF honi chahiye');
+  if (buf.subarray(0, 4).toString() !== '%PDF') throw new HttpError(422, 'Brochure must be a PDF');
 
   const dir = process.env.UPLOAD_DIR as string;
   await fs.mkdir(dir, { recursive: true });
@@ -102,15 +102,15 @@ export async function deleteImages(names: string[]): Promise<void> {
     } catch {}
   }
 }
-export const deleteFiles = deleteImages; // images + brochure dono ke liye
+export const deleteFiles = deleteImages; // for both images + brochure
 
 /* ---------- Input parsing ---------- */
 
-/** labels/values optional hain, par dono ki count same honi chahiye */
+/** labels/values are optional, but both must have the same count */
 export function validateLabelsValues(labels: unknown, values: unknown): void {
   const l = csv(labels).length;
   const v = csv(values).length;
-  if (l !== v) throw new HttpError(422, `labels (${l}) aur values (${v}) ki count same honi chahiye`);
+  if (l !== v) throw new HttpError(422, `Count of labels (${l}) and values (${v}) must be the same`);
 }
 
 /** ["1,2", "3"] -> [1,2,3] */
@@ -138,7 +138,7 @@ export function optionalPrice(v: FormDataEntryValue | null): number | null {
   const s = typeof v === 'string' ? v.trim() : '';
   if (!s) return null;
   const n = Number(s);
-  if (!Number.isInteger(n) || n <= 0) throw new HttpError(422, 'Starting price galat hai');
+  if (!Number.isInteger(n) || n <= 0) throw new HttpError(422, 'Invalid starting price');
   return n;
 }
 

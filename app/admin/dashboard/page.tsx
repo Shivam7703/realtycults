@@ -21,7 +21,7 @@ export default function AdminDashboard() {
     try {
       const res = await fetch("/api/projects", { cache: "no-store" });
       const data = (await res.json()) as { data?: ProjectDTO[]; error?: string };
-      if (!res.ok) throw new Error(data.error || "Projects load nahi hue");
+      if (!res.ok) throw new Error(data.error || "Failed to load projects");
       setProjects(data.data ?? []);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong");
@@ -35,7 +35,7 @@ export default function AdminDashboard() {
   }, [load]);
 
   async function handleDelete(id: number): Promise<void> {
-    if (!confirm("Ye project aur uski images delete ho jayengi. Pakka?")) return;
+    if (!confirm("This project and its images will be deleted. Are you sure?")) return;
     const res = await fetch(`/api/projects/${id}`, { method: "DELETE" });
     if (res.status === 401) {
       router.replace("/admin");
@@ -88,7 +88,7 @@ export default function AdminDashboard() {
         {error && <p className="text-red-600">{error}</p>}
         {!loading && !error && projects.length === 0 && (
           <p className="rounded-xl bg-white p-8 text-center text-gray-500 shadow">
-            Abhi koi project nahi hai. &quot;Add Project&quot; se pehla project banao.
+            No projects yet. Create your first project using &quot;Add Project&quot;.
           </p>
         )}
 
@@ -111,7 +111,7 @@ export default function AdminDashboard() {
                 <p className="mt-2 text-xs text-gray-500">
                   {[p.location?.label, p.category?.label, p.status?.label, p.starting_price ? formatPrice(p.starting_price) : null]
                     .filter(Boolean)
-                    .join(" · ") || "Filter details baaki hain (Edit karo)"}
+                    .join(" · ") || "Filter details remaining (Edit)"}
                 </p>
                 <p className="mt-1 text-xs text-gray-400">{p.images.length} image(s)</p>
 

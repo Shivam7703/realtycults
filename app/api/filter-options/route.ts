@@ -14,11 +14,11 @@ export const GET = handle(async () => {
 });
 
 // POST /api/filter-options  body(JSON): { type, label, min_value?, max_value?, sort_order? }
-// price ki min_value/max_value rupees me bhejo
+// send min_value/max_value for price in rupees
 export const POST = handle(async (req) => {
   requireAuth(req);
   const body = (await req.json().catch(() => null)) as Record<string, unknown> | null;
-  if (!body) throw new HttpError(422, 'JSON body bhejo');
+  if (!body) throw new HttpError(422, 'Send JSON body');
   if (!isFilterType(body.type)) throw new HttpError(422, 'type: location | category | size | status | price');
 
   const f = cleanOptionFields(body.type, body);
@@ -29,7 +29,7 @@ export const POST = handle(async (req) => {
     );
     return NextResponse.json({ data: await getFilterOption(String(res.insertId)) }, { status: 201 });
   } catch (e) {
-    if (isDupEntry(e)) throw new HttpError(409, 'Ye option is type me pehle se hai');
+    if (isDupEntry(e)) throw new HttpError(409, 'This option already exists for this type');
     throw e;
   }
 });

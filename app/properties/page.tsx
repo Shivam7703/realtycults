@@ -7,11 +7,11 @@ import ProjectCard from "@/component/projects/ProjectCard";
 import ProjectFilters from "@/component/projects/ProjectFilters";
 import { getFilterOptions, getProjects, parseFilters } from "@/lib/projects";
 
-export const dynamic = "force-dynamic"; // naya project / filter turant dikhe
+export const dynamic = "force-dynamic"; // show new project / filter immediately
 
 export const metadata: Metadata = {
   title: "Our Projects",
-  description: "Location, category, price, size aur status ke hisaab se hamare real estate projects dekhein.",
+  description: "Explore our real estate projects by location, category, price, size, and status.",
 };
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -36,14 +36,14 @@ export default async function PropertiesPage({ searchParams }: Props) {
 
           <div>
             <p className="mb-5 text-sm text-gray-500">
-              {projects.length} project{projects.length === 1 ? "" : "s"} mile
+              {projects.length} project{projects.length === 1 ? "" : "s"} found
             </p>
 
             {projects.length === 0 ? (
               <div className="rounded-2xl border border-amber-100 bg-orange-50/50 p-10 text-center">
-                <p className="text-gray-600">Is filter ke hisaab se koi project nahi mila.</p>
+                <p className="text-gray-600">No projects found matching this filter.</p>
                 <Link href="/properties" className="mt-3 inline-block font-medium text-amber-700 hover:underline">
-                  Saare filters hatao
+                  Clear all filters
                 </Link>
               </div>
             ) : (

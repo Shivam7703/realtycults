@@ -69,4 +69,3 @@ export default function AdminLogin() {
 }
 
 
-// "image:loc": "/wp-content/uploads/2026/04/What-is-the-Cost-of-Living-in-Ireland-for-Indians.webp"

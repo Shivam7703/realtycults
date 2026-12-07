@@ -208,11 +208,11 @@ const Banner: React.FC = () => {
       </motion.div>
 
       {/* Overlays: left-weighted for text contrast, bottom for the cards, top for the nav */}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/70 via-black/25 to-black/10" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/50" />
+      <div className=" absolute inset-0 bg-linear-to-r from-black/70 via-black/25 to-black/10" />
+      <div className=" absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-black/50" />
 
       {/* ---------- Main content ---------- */}
-      <div className="relative z-20 mx-auto flex h-full max-w-[1500px] flex-col justify-center px-6 lg:px-14">
+      <div className="relative z-20 mx-auto flex h-full max-w-375 flex-col justify-center px-6 lg:px-14">
         <AnimatePresence mode="wait">
           <motion.div
             key={slide.id}
@@ -220,7 +220,7 @@ const Banner: React.FC = () => {
             initial="hidden"
             animate="show"
             exit="exit"
-            className="max-w-[1000px]"
+            className="max-w-250"
           >
             <motion.div variants={fadeUp} className="mb-5 flex items-center gap-2">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-600" />

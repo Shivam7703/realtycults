@@ -8,8 +8,8 @@ import type { FilterGroups, FilterType, SelectedFilters } from "@/types/project"
 import { FILTER_TYPES, FILTER_TITLES } from "@/lib/constants";
 
 type Props = {
-  groups: FilterGroups;     // DB se aaye options
-  selected: SelectedFilters; // URL me jo select hain
+  groups: FilterGroups;     // Options fetched from DB
+  selected: SelectedFilters; // Selected items from URL
 };
 
 const BASE_PATH = "/properties";
@@ -18,9 +18,9 @@ export default function ProjectFilters({ groups, selected }: Props) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [sel, setSel] = useState<SelectedFilters>(selected);
-  const [open, setOpen] = useState<boolean>(false); // mobile par panel
+  const [open, setOpen] = useState<boolean>(false); // Panel on mobile
 
-  // Server se naya data aaye to local state sync
+  // Sync local state when new data arrives from server
   useEffect(() => {
     setSel(selected);
   }, [selected]);
@@ -101,7 +101,7 @@ export default function ProjectFilters({ groups, selected }: Props) {
           ))}
 
           {FILTER_TYPES.every((t) => groups[t].length === 0) && (
-            <p className="text-sm text-gray-500">Abhi koi filter option nahi hai.</p>
+            <p className="text-sm text-gray-500">No filter options available yet.</p>
           )}
         </div>
       </div>

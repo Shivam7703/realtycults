@@ -52,14 +52,14 @@ export const PUT = handle<IdRouteCtx>(async (req, { params }) => {
   const developer = sent('developer_name') ? String(fd.get('developer_name')).trim() : old.developer_name;
   const sizeIds = sent('size_ids') ? parseIdList(fd.getAll('size_ids')) : null;
 
-  if (!title) throw new HttpError(422, 'title khali nahi ho sakta');
+ if (!title) throw new HttpError(422, 'title cannot be empty');
   validateLabelsValues(labels, values);
-  if (sent('location_id') && locationId === null) throw new HttpError(422, 'location_id khali nahi ho sakta');
-  if (sent('category_id') && categoryId === null) throw new HttpError(422, 'category_id khali nahi ho sakta');
-  if (sent('status_id') && statusId === null) throw new HttpError(422, 'status_id khali nahi ho sakta');
-  if (sent('starting_price') && price === null) throw new HttpError(422, 'starting_price khali nahi ho sakta');
-  if (sent('developer_name') && !developer) throw new HttpError(422, 'developer_name khali nahi ho sakta');
-  if (sizeIds !== null && sizeIds.length < 1) throw new HttpError(422, 'Kam se kam 1 size chahiye');
+  if (sent('location_id') && locationId === null) throw new HttpError(422, 'location_id cannot be empty');
+  if (sent('category_id') && categoryId === null) throw new HttpError(422, 'category_id cannot be empty');
+  if (sent('status_id') && statusId === null) throw new HttpError(422, 'status_id cannot be empty');
+  if (sent('starting_price') && price === null) throw new HttpError(422, 'starting_price cannot be empty');
+  if (sent('developer_name') && !developer) throw new HttpError(422, 'developer_name cannot be empty');
+  if (sizeIds !== null && sizeIds.length < 1) throw new HttpError(422, 'At least 1 size is required');
 
   await assertOptionTypes([
     { id: locationId, type: 'location' },

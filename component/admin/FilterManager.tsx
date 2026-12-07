@@ -12,11 +12,11 @@ type FormState = { label: string; min: string; max: string; sort: string };
 const EMPTY: FormState = { label: "", min: "", max: "", sort: "" };
 
 const HINTS: Record<FilterType, string> = {
-  location: "Jaise: CR Park, Greater Kailash, Saket",
-  category: "Jaise: Builder Floor, Residential Plot, Apartment",
-  size: "Jaise: 100 Sq Yards, 233 Sq Yards, 2 BHK",
-  status: "Jaise: New Launch, Ongoing, Ready to Move",
-  price: "Price range banao. Min/Max Lakh me likho (1 Cr = 100 Lakh). Min shamil hai, Max shamil nahi hai.",
+  location: "Examples: CR Park, Greater Kailash, Saket",
+  category: "Examples: Builder Floor, Residential Plot, Apartment",
+  size: "Examples: 100 Sq Yards, 233 Sq Yards, 2 BHK",
+  status: "Examples: New Launch, Ongoing, Ready to Move",
+  price: "Create a price range. Enter Min/Max in Lakh (1 Cr = 100 Lakh). Min is inclusive, Max is exclusive.",
 };
 
 const inputCls =
@@ -35,7 +35,7 @@ export default function FilterManager() {
     try {
       const res = await fetch("/api/filter-options", { cache: "no-store" });
       const data = (await res.json()) as { data?: FilterGroups; error?: string };
-      if (!res.ok || !data.data) throw new Error(data.error || "Options load nahi hue");
+      if (!res.ok || !data.data) throw new Error(data.error || "Failed to load options");
       setGroups(data.data);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Something went wrong");
@@ -74,7 +74,7 @@ export default function FilterManager() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>): Promise<void> {
     e.preventDefault();
     setError("");
-    if (!form.label.trim()) return setError("Label likho");
+    if (!form.label.trim()) return setError("Enter a label");
 
     const payload: Record<string, unknown> = {
       label: form.label.trim(),
@@ -111,7 +111,7 @@ export default function FilterManager() {
   }
 
   async function handleDelete(o: FilterOptionDTO): Promise<void> {
-    if (!confirm(`"${o.label}" delete karna hai?`)) return;
+    if (!confirm(`Delete "${o.label}"?`)) return;
     setError("");
     if (await request(`/api/filter-options/${o.id}`, "DELETE")) await load();
   }
@@ -144,7 +144,7 @@ export default function FilterManager() {
           <div className={active === "price" ? "sm:col-span-4" : "sm:col-span-8"}>
             <input
               className={inputCls}
-              placeholder={active === "price" ? "Label (jaise: Under 50 Lakh)" : "Option ka naam"}
+              placeholder={active === "price" ? "Label (e.g., Under 50 Lakh)" : "Option name"}
               value={form.label}
               onChange={(e) => setForm({ ...form, label: e.target.value })}
             />
@@ -216,7 +216,7 @@ export default function FilterManager() {
         <ul className="mt-6 divide-y divide-gray-100">
           {!groups && <li className="py-4 text-gray-500">Loading...</li>}
           {groups && list.length === 0 && (
-            <li className="py-4 text-gray-500">Abhi koi option nahi hai. Upar se add karo.</li>
+            <li className="py-4 text-gray-500">No options yet. Add one above.</li>
           )}
           {list.map((o) => (
             <li key={o.id} className="flex items-center justify-between gap-3 py-3">

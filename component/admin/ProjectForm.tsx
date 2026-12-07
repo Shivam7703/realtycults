@@ -53,7 +53,7 @@ export default function ProjectForm({ mode, project }: Props) {
         if (alive && d.data) setGroups(d.data);
       })
       .catch(() => {
-        if (alive) setError("Filter options load nahi hue");
+        if (alive) setError("Failed to load filter options");
       });
     return () => {
       alive = false;
@@ -69,7 +69,7 @@ export default function ProjectForm({ mode, project }: Props) {
     previews.forEach((u) => URL.revokeObjectURL(u));
 
     if (list.length > MAX_IMAGES) {
-      setError(`Maximum ${MAX_IMAGES} images select kar sakte ho`);
+      setError(`You can select a maximum of ${MAX_IMAGES} images`);
       setFiles([]);
       setPreviews([]);
       e.target.value = "";
@@ -83,7 +83,7 @@ export default function ProjectForm({ mode, project }: Props) {
   function handleBrochure(e: React.ChangeEvent<HTMLInputElement>): void {
     const f = e.target.files?.[0] ?? null;
     if (f && (f.type !== "application/pdf" || f.size > MAX_BROCHURE_MB * 1024 * 1024)) {
-      setError(`Brochure sirf PDF aur max ${MAX_BROCHURE_MB}MB honi chahiye`);
+      setError(`Brochure must be a PDF and max ${MAX_BROCHURE_MB}MB`);
       e.target.value = "";
       setBrochure(null);
       return;
@@ -98,16 +98,16 @@ export default function ProjectForm({ mode, project }: Props) {
 
     const rupees = lakhToRupees(priceLakh);
 
-    if (!title.trim()) return setError("Title zaroori hai");
-    if (!locationId || !categoryId || !statusId) return setError("Location, Category aur Status select karo");
-    if (sizeIds.length === 0) return setError("Kam se kam 1 size select karo");
-    if (rupees === null || rupees <= 0) return setError("Starting price sahi daalo (Lakh me)");
-    if (!developer.trim()) return setError("Developer name zaroori hai");
+    if (!title.trim()) return setError("Title is required");
+    if (!locationId || !categoryId || !statusId) return setError("Select Location, Category, and Status");
+    if (sizeIds.length === 0) return setError("Select at least 1 size");
+    if (rupees === null || rupees <= 0) return setError("Enter a valid starting price (in Lakh)");
+    if (!developer.trim()) return setError("Developer name is required");
     if (countCsv(labels) !== countCsv(values)) {
-      return setError(`Labels (${countCsv(labels)}) aur Values (${countCsv(values)}) ki count same honi chahiye`);
+      return setError(`Count of Labels (${countCsv(labels)}) and Values (${countCsv(values)}) must match`);
     }
     if (mode === "create" && (files.length < 1 || files.length > MAX_IMAGES)) {
-      return setError(`1 se ${MAX_IMAGES} images select karo`);
+      return setError(`Select 1 to ${MAX_IMAGES} images`);
     }
 
     const fd = new FormData();
@@ -179,11 +179,11 @@ export default function ProjectForm({ mode, project }: Props) {
 
       {noOptions && (
         <p className="rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
-          Kuch filter options (location / category / size / status) abhi add nahi hain. Pehle{" "}
+          Some filter options (location / category / size / status) are not added yet. Add them in{" "}
           <Link href="/admin/dashboard/filters" className="font-semibold underline">
             Manage Filters
           </Link>{" "}
-          me add karo.
+          first.
         </p>
       )}
 
@@ -198,7 +198,7 @@ export default function ProjectForm({ mode, project }: Props) {
         />
       </div>
 
-      {/* ---- Filter wali details ---- */}
+      {/* ---- Filter details ---- */}
       <div className="grid gap-6 md:grid-cols-3">
         <div>
           <label className={labelCls}>Location</label>
@@ -233,14 +233,14 @@ export default function ProjectForm({ mode, project }: Props) {
               {o.label}
             </label>
           ))}
-          {groups && groups.size.length === 0 && <span className="text-sm text-gray-400">Koi size option nahi hai</span>}
+          {groups && groups.size.length === 0 && <span className="text-sm text-gray-400">No size options available</span>}
         </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
         <div>
           <label className={labelCls}>
-            Starting Price <span className="text-gray-400">(Lakh me, jaise 85 ya 150)</span>
+            Starting Price <span className="text-gray-400">(in Lakh, e.g., 85 or 150)</span>
           </label>
           <input
             className={inputCls}
@@ -252,7 +252,7 @@ export default function ProjectForm({ mode, project }: Props) {
             placeholder="150"
           />
           {lakhToRupees(priceLakh) ? (
-            <p className="mt-1 text-xs text-gray-500">Dikhega: {formatPrice(lakhToRupees(priceLakh))}</p>
+            <p className="mt-1 text-xs text-gray-500">Will display: {formatPrice(lakhToRupees(priceLakh))}</p>
           ) : null}
         </div>
         <div>
@@ -266,11 +266,11 @@ export default function ProjectForm({ mode, project }: Props) {
         </div>
       </div>
 
-      {/* ---- Detail page ke liye ---- */}
+      {/* ---- For detail page ---- */}
       <div className="grid gap-6 md:grid-cols-2">
         <div>
           <label className={labelCls}>
-            Labels <span className="text-gray-400">(optional, comma se alag) - {countCsv(labels)}</span>
+            Labels <span className="text-gray-400">(optional, comma-separated) - {countCsv(labels)}</span>
           </label>
           <textarea
             className={inputCls}
@@ -282,7 +282,7 @@ export default function ProjectForm({ mode, project }: Props) {
         </div>
         <div>
           <label className={labelCls}>
-            Values <span className="text-gray-400">(optional, comma se alag) - {countCsv(values)}</span>
+            Values <span className="text-gray-400">(optional, comma-separated) - {countCsv(values)}</span>
           </label>
           <textarea
             className={inputCls}
@@ -301,13 +301,13 @@ export default function ProjectForm({ mode, project }: Props) {
           rows={5}
           value={description}
           onChange={(e) => setDescription(e.target.value)}
-          placeholder="Project ki description..."
+          placeholder="Project description..."
         />
       </div>
 
       <div>
         <label className={labelCls}>
-          Highlights <span className="text-gray-400">(comma se alag) - {countCsv(highlights)}</span>
+          Highlights <span className="text-gray-400">(comma-separated) - {countCsv(highlights)}</span>
         </label>
         <textarea
           className={inputCls}
@@ -321,7 +321,7 @@ export default function ProjectForm({ mode, project }: Props) {
       {/* ---- Images ---- */}
       <div>
         <label className={labelCls}>
-          Project Photographs <span className="text-gray-400">(1 se {MAX_IMAGES}, JPG/PNG/WEBP, max 5MB each)</span>
+          Project Photographs <span className="text-gray-400">(1 to {MAX_IMAGES}, JPG/PNG/WEBP, max 5MB each)</span>
         </label>
         <input
           type="file"
@@ -334,7 +334,7 @@ export default function ProjectForm({ mode, project }: Props) {
         {mode === "edit" && previews.length === 0 && project && project.images.length > 0 && (
           <div className="mt-3">
             <p className="mb-2 text-xs text-gray-500">
-              Current images (naye select karoge to ye sab replace ho jayengi):
+              Current images (selecting new ones will replace all of these):
             </p>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
               {project.images.map((src) => (
@@ -369,7 +369,7 @@ export default function ProjectForm({ mode, project }: Props) {
         {mode === "edit" && project?.brochure && !brochure && (
           <div className="mt-2 flex flex-wrap items-center gap-4 text-sm">
             <a href={project.brochure} target="_blank" rel="noopener noreferrer" className="text-indigo-600 underline">
-              Current brochure dekho
+              View current brochure
             </a>
             <label className="flex items-center gap-2 text-gray-600">
               <input
@@ -378,7 +378,7 @@ export default function ProjectForm({ mode, project }: Props) {
                 checked={removeBrochure}
                 onChange={(e) => setRemoveBrochure(e.target.checked)}
               />
-              Brochure hata do
+              Remove brochure
             </label>
           </div>
         )}
