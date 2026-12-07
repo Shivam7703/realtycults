@@ -26,16 +26,16 @@ interface ContactItem {
 const quickLinks: LinkItem[] = [
     { name: "Home", href: "/" },
     { name: "About Us", href: "/about-us" },
-    { name: "Projects", href: "/projects" },
+    { name: "Projects", href: "/properties" },
     { name: "Blogs", href: "/blogs" },
     { name: "Contact Us", href: "/contact-us" },
 ];
 
 const projectLinks: LinkItem[] = [
-    { name: "Arvind", href: "/projects/arvind" },
-    { name: "Godrej", href: "/projects/godrej" },
-    { name: "Fortesia", href: "/projects/fortesia" },
-    { name: "River Wood", href: "/projects/river-wood" },
+    { name: "Arvind", href: "/properties/arvind" },
+    { name: "Godrej", href: "/properties/godrej" },
+    { name: "Fortesia", href: "/properties/fortesia" },
+    { name: "River Wood", href: "/properties/river-wood" },
 ];
 
 const legalLinks: LinkItem[] = [{ name: "Privacy Policy", href: "/privacy-policy" }];
@@ -113,9 +113,9 @@ const fadeUp: Variants = {
 /*  Pieces                                                             */
 /* ------------------------------------------------------------------ */
 const Logo: React.FC = () => (
-   <Link href="/" className="" aria-label="RealtyCults home">
-    <Image src={logo} alt="RealtyCults"   className=" max-w-56 w-[70vw] object-contain"/>
-  </Link>
+    <Link href="/" className="" aria-label="RealtyCults home">
+        <Image src={logo} alt="RealtyCults" className=" max-w-56 w-[70vw] object-contain" />
+    </Link>
 );
 
 const ColumnTitle: React.FC<{ children: React.ReactNode }> = ({ children }) => (

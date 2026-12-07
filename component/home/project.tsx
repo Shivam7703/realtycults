@@ -138,7 +138,7 @@ const LogoMark: React.FC = () => (
 /* White pill, amber circle: on hover the pill turns amber and the chevron slides */
 const ViewAllButton: React.FC = () => (
   <Link
-    href="/projects"
+    href="/properties"
     className="group inline-flex items-center gap-4 rounded-full bg-white py-1.5 pl-6 pr-1.5 text-[13px] font-semibold text-neutral-900 transition-colors duration-500 hover:bg-amber-600 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
   >
     View All Projects
@@ -253,7 +253,7 @@ const Projects: React.FC = () => {
                 variants={fadeUp}
                 className="mt-5 text-xs font-semibold uppercase tracking-[0.22em] text-amber-600"
               >
-OUR PROJECTS
+                OUR PROJECTS
               </motion.p>
 
               <motion.h2
@@ -286,7 +286,7 @@ OUR PROJECTS
                 variants={fadeUp}
                 className="mt-8 max-w-[640px] text-sm leading-relaxed text-white/70"
               >
-               At RealtyCults, we believe every property decision deserves careful thought and the right guidance. Our approach focuses on understanding individual requirements, identifying suitable opportunities and helping clients make informed choices. From residential plots to agricultural land and real estate investments, we aim to make every property journey simple, transparent and rewarding.
+                At RealtyCults, we believe every property decision deserves careful thought and the right guidance. Our approach focuses on understanding individual requirements, identifying suitable opportunities and helping clients make informed choices. From residential plots to agricultural land and real estate investments, we aim to make every property journey simple, transparent and rewarding.
 
               </motion.p>
 
