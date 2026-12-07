@@ -16,8 +16,8 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   display: "swap",
 });
-
 export const metadata: Metadata = {
+  metadataBase: new URL("https://realtycults.com"),
   title: {
     default: "RealtyCults | Property & Real Estate Guidance in Delhi",
     template: "%s | RealtyCults",
