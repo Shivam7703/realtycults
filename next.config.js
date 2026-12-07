@@ -1,6 +1,7 @@
-import type { NextConfig } from "next";
-
-const nextConfig: NextConfig = {
+/**
+ * @type {import('next').NextConfig}
+ */
+const nextConfig = {
   images: {
     unoptimized: true,
     remotePatterns: [
@@ -11,12 +12,8 @@ const nextConfig: NextConfig = {
        { protocol: "https", hostname: "https://realtycults.com/", pathname: "/projects/**" },
     ],
   },
+  trailingSlash: true,
 
-  experimental: {
-    agentFeedback: true,
-  },
-
-  cacheComponents: false,
 };
 
 export default nextConfig;
