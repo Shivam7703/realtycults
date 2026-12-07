@@ -170,7 +170,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({ project, index, total, progre
         className="h-[340px] sm:h-[400px] lg:h-[440px]"
       >
         <Link
-          href={`/projects/${project.slug}`}
+          href={`/properties/${project.slug}`}
           aria-label={`${project.title}, ${project.meta}, ${project.status}`}
           className="group relative block h-full overflow-hidden rounded-[28px] bg-neutral-800 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.9)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600"
         >
