@@ -95,7 +95,7 @@ function CounselButton(): React.JSX.Element {
   return (
     <a
       href="#contact"
-      className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-white/40 py-1.5 pl-6 pr-1.5 text-[13px] font-semibold text-white transition-colors duration-500 hover:border-amber-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+      className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full border border-white/40 py-1.5 pl-6 pr-1.5 text-[13px] font-semibold text-white transition-colors duration-500 hover:border-amber-600 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-white"
     >
       <span className="absolute inset-0 origin-left scale-x-0 bg-amber-600/15 transition-transform duration-500 ease-out group-hover:scale-x-100" />
       <span className="relative">Take Counsel</span>
