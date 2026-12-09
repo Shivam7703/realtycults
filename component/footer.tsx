@@ -148,14 +148,14 @@ function buildFooterProjectLinks(rows: ApiProjectItem[]): LinkItem[] {
             types.add(row.category.label.trim());
         }
 
-        if (sizes.size < 2 && Array.isArray(row.sizes)) {
+        if (sizes.size < 3 && Array.isArray(row.sizes)) {
             for (const s of row.sizes) {
                 if (sizes.size >= 2) break;
                 if (s?.label?.trim()) sizes.add(s.label.trim());
             }
         }
 
-        if (prices.size < 2 && typeof row.starting_price === "number" && row.starting_price > 0) {
+        if (prices.size < 4 && typeof row.starting_price === "number" && row.starting_price > 0) {
             const label =
                 row.starting_price < 5000000
                     ? `Under ₹${(row.starting_price / 100000).toFixed(0)} Lakhs`

@@ -354,12 +354,10 @@ const Projects: React.FC = () => {
               </div>
             )}
 
-            {state === "ready" &&
-              projects.map((p, i) => (
-               projects.map((p, i) => (
-  <ProjectCard key={`${p.slug}-${i}`} project={p} index={i} total={total} progress={scrollYProgress} />
-))
-              ))}
+           {state === "ready" &&
+  projects.map((p, i) => (
+    <ProjectCard key={`${p.slug}-${i}`} project={p} index={i} total={total} progress={scrollYProgress} />
+  ))}
           </div>
         </div>
       </section>
