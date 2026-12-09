@@ -23,19 +23,24 @@ interface ContactItem {
     href: string;
 }
 
+interface ApiOption {
+    id: number | string;
+    label: string;
+}
+
+interface ApiProjectItem {
+    id: number | string;
+    starting_price?: number | null;
+    category?: ApiOption | null;
+    sizes?: ApiOption[];
+}
+
 const quickLinks: LinkItem[] = [
     { name: "Home", href: "/" },
     { name: "About Us", href: "/about-us" },
     { name: "Projects", href: "/properties" },
     { name: "Blogs", href: "/blogs" },
     { name: "Contact Us", href: "/contact-us" },
-];
-
-const projectLinks: LinkItem[] = [
-    { name: "Arvind", href: "/properties/arvind" },
-    { name: "Godrej", href: "/properties/godrej" },
-    { name: "Fortesia", href: "/properties/fortesia" },
-    { name: "River Wood", href: "/properties/river-wood" },
 ];
 
 const legalLinks: LinkItem[] = [{ name: "Privacy Policy", href: "/privacy-policy" }];
@@ -133,6 +138,41 @@ const FooterLink: React.FC<{ item: LinkItem }> = ({ item }) => (
     </Link>
 );
 
+function buildFooterProjectLinks(rows: ApiProjectItem[]): LinkItem[] {
+    const sizes = new Set<string>();
+    const types = new Set<string>();
+    const prices = new Set<string>();
+
+    for (const row of rows) {
+        if (types.size < 3 && row.category?.label?.trim()) {
+            types.add(row.category.label.trim());
+        }
+
+        if (sizes.size < 2 && Array.isArray(row.sizes)) {
+            for (const s of row.sizes) {
+                if (sizes.size >= 2) break;
+                if (s?.label?.trim()) sizes.add(s.label.trim());
+            }
+        }
+
+        if (prices.size < 2 && typeof row.starting_price === "number" && row.starting_price > 0) {
+            const label =
+                row.starting_price < 5000000
+                    ? `Under ₹${(row.starting_price / 100000).toFixed(0)} Lakhs`
+                    : `₹${(row.starting_price / 100000).toFixed(0)} Lakhs+`;
+            prices.add(label);
+        }
+    }
+
+    const items: LinkItem[] = [
+        ...Array.from(sizes).slice(0, 2).map((name) => ({ name, href: "/properties" })),
+        ...Array.from(types).slice(0, 3).map((name) => ({ name, href: "/properties" })),
+        ...Array.from(prices).slice(0, 2).map((name) => ({ name, href: "/properties" })),
+    ];
+
+    return items.length > 0 ? items : [{ name: "All Projects", href: "/properties" }];
+}
+
 const ContactLine: React.FC<{
     icon: React.ComponentType<{ className?: string }>;
     items: ContactItem[];
@@ -162,6 +202,30 @@ const ContactLine: React.FC<{
 /*  Footer                                                             */
 /* ------------------------------------------------------------------ */
 const Footer: React.FC = () => {
+    const [projectLinks, setProjectLinks] = useState<LinkItem[]>([]);
+
+useEffect(() => {
+    let active = true;
+
+    fetch("/api/projects", { cache: "no-store" })
+        .then(async (res) => {
+            const json = (await res.json()) as { data?: ApiProjectItem[] };
+            if (!res.ok || !json.data) throw new Error("Failed to load footer project links");
+            return json.data;
+        })
+        .then((rows) => {
+            if (!active) return;
+            setProjectLinks(buildFooterProjectLinks(rows));
+        })
+        .catch(() => {
+            if (active) setProjectLinks([{ name: "All Projects", href: "/properties" }]);
+        });
+
+    return () => {
+        active = false;
+    };
+}, []);
+
     const [year, setYear] = useState(2026);
     useEffect(() => {
         setYear(new Date().getFullYear());
@@ -269,11 +333,11 @@ const Footer: React.FC = () => {
                         <motion.nav variants={fadeUp} aria-label="Projects">
                             <ColumnTitle>Projects</ColumnTitle>
                             <ul className="mt-6 flex flex-col gap-1.5">
-                                {projectLinks.map((l) => (
-                                    <li key={l.href}>
-                                        <FooterLink item={l} />
-                                    </li>
-                                ))}
+                               {projectLinks.map((l) => (
+    <li key={`${l.name}-${l.href}`}>
+        <FooterLink item={l} />
+    </li>
+))}
                             </ul>
                         </motion.nav>
 
@@ -322,7 +386,7 @@ const Footer: React.FC = () => {
                 {/* Oversized wordmark: decorative, fades out toward the bottom */}
                 <div
                     aria-hidden="true"
-                    className="pointer-events-none -mb-[0.1em] select-none whitespace-nowrap text-center font-heading text-[30vw] font-bold leading-[0.8] tracking-tighter text-transparent bg-gradient-to-b from-white/[0.09] to-transparent bg-clip-text lg:text-[21vw]"
+                    className="pointer-events-none mb-[-0.1em] select-none whitespace-nowrap text-center font-heading text-[30vw] font-bold leading-[0.8] tracking-tighter text-transparent bg-linear-to-b from-white/10 to-transparent bg-clip-text lg:text-[21vw]"
                 >
                     {BRAND}
                 </div>

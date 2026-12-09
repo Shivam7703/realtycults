@@ -1,20 +1,53 @@
-// Path: app/properties/[id]/page.tsx
+// Path: app/properties/[slug]/page.tsx
 
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import Globalbanner from "@/component/global/banner";
 
-import { getProject } from "@/lib/projects";
+import { getProject, getProjects } from "@/lib/projects";
 import { formatPrice, statusBadgeClass, whatsappLink } from "@/lib/format";
+import { toProjectSlug } from "@/lib/slug";
 import ProjectGallery from "@/component/projects/ProjectGallery";
 
 export const dynamic = "force-dynamic";
 
-type Props = { params: Promise<{ id: string }> };
+type Props = { params: Promise<{ slug: string }> };
+
+const EMPTY_FILTERS = {
+  location: [],
+  category: [],
+  size: [],
+  status: [],
+  price: [],
+};
+
+async function resolveProject(slugParam: string) {
+  const decoded = decodeURIComponent(slugParam);
+
+  // 1. Agar purana numeric ID URL (/properties/1) hit ho, to ID se fetch karke slug par redirect karein
+  if (/^\d+$/.test(decoded)) {
+    const byId = await getProject(decoded);
+    if (!byId) return { project: null, redirectSlug: null };
+    const canonicalSlug = (byId as { slug?: string }).slug ?? toProjectSlug(byId.title);
+    return { project: byId, redirectSlug: canonicalSlug };
+  }
+
+  // 2. Slug se project match karein
+  const all = await getProjects(EMPTY_FILTERS);
+  const matched = all.find(
+    (p) => ((p as { slug?: string }).slug ?? toProjectSlug(p.title)) === decoded
+  );
+
+  if (!matched) return { project: null, redirectSlug: null };
+
+  // Full details (description, details, highlights) ke liye getProject(id) call karein
+  const fullProject = await getProject(String(matched.id));
+  return { project: fullProject ?? matched, redirectSlug: null };
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { id } = await params;
-  const project = await getProject(id);
+  const { slug } = await params;
+  const { project } = await resolveProject(slug);
   if (!project) return { title: "Project not found" };
 
   return {
@@ -27,9 +60,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const dtCls = "text-xs font-semibold uppercase tracking-[0.25em] text-amber-600";
 
 export default async function ProjectDetailPage({ params }: Props) {
-  const { id } = await params;
-  const project = await getProject(id);
+  const { slug } = await params;
+  const { project, redirectSlug } = await resolveProject(slug);
+
   if (!project) notFound();
+  if (redirectSlug) permanentRedirect(`/properties/${redirectSlug}`);
 
   const paragraphs: string[] = (project.description ?? "")
     .split(/\n+/)
@@ -91,7 +126,10 @@ export default async function ProjectDetailPage({ params }: Props) {
                 <p className={dtCls}>Available Sizes</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {project.sizes.map((s) => (
-                    <span key={s.id} className="rounded-full border border-amber-200 bg-orange-50 px-4 py-1.5 text-sm text-gray-700">
+                    <span
+                      key={s.id}
+                      className="rounded-full border border-amber-200 bg-orange-50 px-4 py-1.5 text-sm text-gray-700"
+                    >
                       {s.label}
                     </span>
                   ))}

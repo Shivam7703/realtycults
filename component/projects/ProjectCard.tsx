@@ -4,12 +4,15 @@ import Link from "next/link";
 import CardSlider from "@/component/projects/CardSlider";
 import type { ProjectDTO } from "@/types/project";
 import { formatPrice, statusBadgeClass, whatsappLink } from "@/lib/format";
+import { toProjectSlug } from "@/lib/slug";
 
 const dtCls = "text-[11px] font-semibold uppercase tracking-[0.2em] text-amber-600";
-
 export default function ProjectCard({ project: p }: { project: ProjectDTO }) {
+
+  const slug = toProjectSlug(p.title);
+
   return (
-    <article className="flex flex-col overflow-hidden rounded-2xl border border-amber-100 bg-gradient-to-br from-white to-orange-50 shadow-sm transition hover:shadow-lg">
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-amber-100 bg-linear-to-br from-white to-orange-50 shadow-sm transition hover:shadow-lg">
       {/* Photographs + status */}
       <div className="relative">
         <CardSlider images={p.images} title={p.title} />
@@ -27,9 +30,9 @@ export default function ProjectCard({ project: p }: { project: ProjectDTO }) {
       <div className="flex flex-1 flex-col p-5">
         {/* Name */}
         <h2 className="font-serif text-xl text-gray-900">
-          <Link href={`/properties/${p.id}`} className="hover:text-amber-700">
-            {p.title}
-          </Link>
+      <Link href={`/properties/${slug}`} className="hover:text-amber-700">
+  {p.title}
+</Link>
         </h2>
 
         {/* Location */}
@@ -94,7 +97,7 @@ export default function ProjectCard({ project: p }: { project: ProjectDTO }) {
           </a>
           <div className="grid grid-cols-2 gap-2">
             <Link
-              href={`/properties/${p.id}`}
+              href={`/properties/${slug}`}
               className="rounded-lg border border-amber-300 py-2 text-center text-sm font-medium text-amber-800 transition hover:bg-amber-50"
             >
               View Details

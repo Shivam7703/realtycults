@@ -13,6 +13,7 @@ import {
   type Variants,
 } from "framer-motion";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { toProjectSlug } from "@/lib/slug";
 
 /* ------------------------------------------------------------------ */
 /*  Content (projects are loaded from the API)                         */
@@ -44,7 +45,7 @@ interface ApiProject {
 const toProject = (p: ApiProject): Project => {
   const sizes = p.sizes.map((s) => s.label).join(" & ");
   return {
-    slug: String(p.id),
+    slug: toProjectSlug(p.title),
     title: p.title,
     meta: [sizes || p.category?.label, p.location?.label].filter(Boolean).join(" / "),
     status: p.status?.label ?? null,
@@ -355,7 +356,9 @@ const Projects: React.FC = () => {
 
             {state === "ready" &&
               projects.map((p, i) => (
-                <ProjectCard key={p.slug} project={p} index={i} total={total} progress={scrollYProgress} />
+               projects.map((p, i) => (
+  <ProjectCard key={`${p.slug}-${i}`} project={p} index={i} total={total} progress={scrollYProgress} />
+))
               ))}
           </div>
         </div>
