@@ -2,6 +2,7 @@ import About from '@/component/home/about'
 import Banner from '@/component/home/banner'
 import Blog from '@/component/home/blogs'
 import WhyChooseUs from '@/component/home/choose'
+import Partners from '@/component/home/client'
 import Contact from '@/component/home/contact'
 import Counter from '@/component/home/count'
 import Projects from '@/component/home/project'
@@ -14,9 +15,10 @@ function page() {
       <Banner/>
       <About/>
       <Testimonials/>
-            <Projects/>
+       <Projects/>
       <WhyChooseUs/>
       <Counter/>
+      <Partners/>
       <Contact/>
       <Blog/>
     </div>
