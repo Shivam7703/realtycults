@@ -52,7 +52,7 @@ const contactItems: ContactItem[] = [
   },
 ];
 
-const projectOptions = ["Arvind", "Godrej", "Fortesia", "River Wood", "Not sure yet"];
+const projectOptions = ["Commercial Plots", "Residential", "Agriculture Land", "Villa", "Others"];
 
 const headingWords: { text: string; accent?: boolean }[] = [
   { text: "Let’s" },
@@ -288,7 +288,7 @@ const Contact: React.FC = () => {
         aria-labelledby="contact-title"
         className="relative scroll-mt-20 overflow-hidden bg-neutral-100 py-24 lg:py-32"
       >
-        <div className="mx-auto grid max-w-[1500px] items-start gap-14 px-6 lg:grid-cols-[5fr_6fr] lg:gap-20 lg:px-14">
+        <div className="mx-auto grid max-w-375 items-start gap-14 px-6 lg:grid-cols-[5fr_6fr] lg:gap-20 lg:px-14">
           {/* ---------- Left: contact details ---------- */}
           <motion.div
             variants={leftGroup}
