@@ -170,7 +170,11 @@ const Banner: React.FC = () => {
       className="relative h-screen min-h-[640px] w-full overflow-hidden bg-neutral-950 text-white"
     >
       {/* ---------- Background slider ---------- */}
-      <motion.div style={{ x: bgX, y: bgY }} className="absolute -inset-6">
+    {/* ---------- Background slider ---------- */}
+      <motion.div
+        style={{ x: bgX, y: bgY }}
+        className="pointer-events-none absolute -inset-6 z-0 will-change-transform"
+      >
         <Swiper
           modules={[EffectFade]}
           effect="fade"
@@ -207,6 +211,15 @@ const Banner: React.FC = () => {
         </Swiper>
       </motion.div>
 
+      {/* Overlays: z-10 taaki slider ke upar turant aur hamesha visible rahein */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 bg-linear-to-r from-black/50 via-black/25 to-black/10"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 bg-linear-to-t from-black/65 via-transparent to-black/50"
+      />
       {/* Overlays: left-weighted for text contrast, bottom for the cards, top for the nav */}
       <div className=" absolute inset-0 bg-linear-to-r from-black/70 via-black/25 to-black/10" />
       <div className=" absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-black/50" />
