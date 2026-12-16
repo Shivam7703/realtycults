@@ -64,7 +64,7 @@ const ADDRESS = {
 const socials: { name: string; href: string; icon: React.ReactNode }[] = [
     {
         name: "Instagram",
-        href: "https://www.instagram.com/",
+        href: "https://www.instagram.com/realtycults/",
         icon: (
             <>
                 <rect x="3" y="3" width="18" height="18" rx="5" />
@@ -91,7 +91,7 @@ const socials: { name: string; href: string; icon: React.ReactNode }[] = [
     },
     {
         name: "YouTube",
-        href: "https://www.youtube.com/",
+        href: "https://www.youtube.com/channel/UCWgtkO_1ct8eHYvBpOo_hHA",
         icon: (
             <>
                 <rect x="2" y="5" width="20" height="14" rx="4" />
