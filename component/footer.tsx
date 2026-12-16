@@ -354,7 +354,9 @@ useEffect(() => {
                     {/* ---------- Bottom bar ---------- */}
                     <div className="flex flex-col gap-5 border-t border-white/10 py-7 sm:flex-row sm:items-center sm:justify-between">
                         <p className="text-[13px] text-white/50">
-                            © {year} {BRAND}. All rights reserved.
+                            © {year} {BRAND}. All rights reserved. Designed and Managed by{" "}<a href="https://skywarddigitalsolutions.com" target="_blank" rel="noopener noreferrer" className="text-amber-600 hover:text-amber-600">
+                                Skyward Digital Solutions
+                            </a>
                         </p>
 
                         <div className="flex items-center justify-between gap-6 sm:justify-end">
