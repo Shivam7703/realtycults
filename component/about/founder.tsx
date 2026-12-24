@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MotionConfig, motion, type Variants } from "framer-motion";
 import { ArrowUpRight, Quote } from "lucide-react";
+import { founder } from "@/assets";
 
 /* ------------------------------------------------------------------ */
 /*  Content (replace with the real founder, photo and message)         */
@@ -11,19 +12,20 @@ import { ArrowUpRight, Quote } from "lucide-react";
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 const FOUNDER = {
-  name: "Your Founder Name",
+  name: "Mr. Satyam Arora",
   title: "Founder & Managing Director",
   // Use a real portrait. A vertical (4:5) photo with the face in the upper half works best.
   image:
-    "https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=1400&auto=format&fit=crop",
+    founder,
 };
 
-const PULL_QUOTE = "We do not just build homes. We build the places where life happens.";
+const PULL_QUOTE = "More Than Properties, We Create Opportunities to Own Your Dream.";
 
 const PARAGRAPHS: string[] = [
-  "When I started this company, I had one simple belief: buying a home should feel exciting, not stressful. Too many families were being asked to trust promises they could not verify. I wanted to change that.",
-  "Today, every project we deliver is built on the same three commitments: honest advice, transparent pricing and craftsmanship we are proud to put our name on. Our team treats each home as if it were their own.",
-  "Thank you for considering us. We would be honoured to help you find a place you will love coming back to.",
+  "At RealtyCults, we believe that buying a property is one of life's most meaningful decisions. It is not just about investing in land or finding a home; it is about securing a future, building financial confidence and creating a place that truly belongs to you.",
+  "Our approach is built around understanding your needs, offering transparent property details and helping you make informed real estate decisions. From identifying the right property to understanding its location, pricing and potential, we aim to make your buying journey clear and convenient.",
+  "We value the trust our customers place in us and remain committed to offering genuine guidance, reliable information and property opportunities that align with their aspirations.",
+  "Because every great investment begins with the right decision, and every dream deserves the right address."
 ];
 
 const headingWords: { text: string; accent?: boolean }[] = [
@@ -145,12 +147,12 @@ const Founder: React.FC = () => {
             <motion.h2
               id="founder-title"
               variants={headingGroup}
-              className="mt-7 max-w-[640px] font-heading text-[40px] font-bold leading-[1.05] tracking-[-0.02em] text-neutral-900 sm:text-5xl lg:text-[60px]"
+              className="mt-7 max-w-160 font-heading text-[40px] font-bold leading-[1.05] tracking-[-0.02em] text-neutral-900 sm:text-5xl lg:text-[60px]"
             >
               {headingWords.map((w, i) => (
                 <React.Fragment key={`${w.text}-${i}`}>
                   {/* Extra padding keeps descenders (g, y, p) from being clipped by the mask */}
-                  <span className="inline-block overflow-hidden align-bottom -mt-[0.1em] pt-[0.1em] -mb-[0.22em] pb-[0.22em]">
+                  <span className="inline-block overflow-hidden align-bottom mt-[-0.1em] pt-[0.1em] mb-[-0.22em] pb-[0.22em]">
                     <motion.span
                       variants={wordReveal}
                       className={`inline-block ${w.accent ? "text-amber-600" : ""}`}
@@ -174,7 +176,7 @@ const Founder: React.FC = () => {
             </motion.figure>
 
             {/* Message body */}
-            <div className="mt-8 max-w-[620px] space-y-5 border-l border-neutral-300 pl-6 sm:ml-[68px]">
+            <div className="mt-8 max-w-[620px] space-y-3 border-l border-neutral-300 pl-6 sm:ml-[68px]">
               {PARAGRAPHS.map((p) => (
                 <motion.p
                   key={p}
@@ -187,7 +189,7 @@ const Founder: React.FC = () => {
             </div>
 
             {/* Signature + CTA */}
-            <motion.div
+            {/* <motion.div
               variants={fadeUp}
               className="mt-10 flex flex-col gap-8 sm:ml-[68px] sm:flex-row sm:items-center sm:justify-between"
             >
@@ -207,7 +209,7 @@ const Founder: React.FC = () => {
                   <ArrowUpRight className="h-4 w-4" />
                 </span>
               </Link>
-            </motion.div>
+            </motion.div> */}
           </motion.div>
         </div>
       </section>

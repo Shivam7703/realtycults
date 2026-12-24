@@ -13,7 +13,7 @@ import "swiper/css";
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 /** TODO: paste your Google "write a review" link here */
-const GOOGLE_REVIEW_URL = "https://g.page/r/YOUR_PLACE_ID/review";
+const GOOGLE_REVIEW_URL = "https://share.google/NICytts4RcoCZDhOJ";
 
 /** TODO: replace with your real Google rating */
 const SUMMARY = { rating: 4.9, count: 128 };

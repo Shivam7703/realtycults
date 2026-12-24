@@ -2,10 +2,10 @@
 import React from "react";
 import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { MotionConfig, motion, type Variants } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import {blogData as posts} from "@/data/blogdata";
-
+import { blogData as posts } from "@/data/blogdata";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -13,12 +13,11 @@ interface Post {
   slug: string;
   category: string;
   author: string;
-  date: string; // ISO, e.g. 2026-10-12
+  date: string; // ISO, e.g. Oct 12, 2026
   title: string;
   excerpt: string;
   image: StaticImageData;
 }
-
 
 const headingWords: { text: string; accent?: boolean }[] = [
   { text: "Insights", accent: true },
@@ -32,13 +31,21 @@ const headingWords: { text: string; accent?: boolean }[] = [
   { text: "Estate" },
 ];
 
-const formatDate = (iso: string): string =>
-  new Date(`${iso}T00:00:00`).toLocaleDateString("en-IN", {
+const formatDate = (value: string): string => {
+  const trimmed = value.trim();
+  const isIsoDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(trimmed);
+  const parsed = new Date(isIsoDateOnly ? `${trimmed}T00:00:00` : trimmed);
+
+  if (Number.isNaN(parsed.getTime())) {
+    return value;
+  }
+
+  return parsed.toLocaleDateString("en-IN", {
     day: "numeric",
     month: "short",
     year: "numeric",
   });
-
+};
 
 const headingGroup: Variants = {
   hidden: {},
@@ -63,7 +70,6 @@ const cardGrid: Variants = {
 /* ------------------------------------------------------------------ */
 /*  Pieces                                                             */
 /* ------------------------------------------------------------------ */
-/* Faint architectural line drawing behind the section */
 const BlueprintBackdrop: React.FC = () => (
   <svg
     viewBox="0 0 800 500"
@@ -142,6 +148,11 @@ const PostCard: React.FC<{ post: Post; priority?: boolean }> = ({ post, priority
 /*  Section                                                            */
 /* ------------------------------------------------------------------ */
 const Blog: React.FC = () => {
+  const pathname = usePathname() ?? "";
+  const normalizedPath = pathname.replace(/\/+$/, "");
+  const hideViewAllButton =
+    normalizedPath === "/blogs" || normalizedPath.startsWith("/blogs/");
+
   return (
     <MotionConfig reducedMotion="user">
       <section
@@ -160,7 +171,6 @@ const Blog: React.FC = () => {
             className="grid gap-8 lg:grid-cols-[minmax(0,330px)_1fr] lg:gap-14"
           >
             <div className="relative">
-              {/* Hairlines like the reference: they cross at the label's corner */}
               <span className="absolute -top-6 right-0 hidden h-px w-[420px] bg-gradient-to-l from-neutral-300 to-transparent lg:block" />
               <span className="absolute -top-6 right-0 hidden h-[300px] w-px bg-gradient-to-b from-neutral-300 to-transparent lg:block" />
 
@@ -180,7 +190,6 @@ const Blog: React.FC = () => {
             >
               {headingWords.map((w, i) => (
                 <React.Fragment key={`${w.text}-${i}`}>
-                  {/* Extra padding keeps descenders (g, y, p) from being clipped by the mask */}
                   <span className="inline-block overflow-hidden align-bottom -mt-[0.1em] pt-[0.1em] -mb-[0.22em] pb-[0.22em]">
                     <motion.span
                       variants={wordReveal}
@@ -209,17 +218,19 @@ const Blog: React.FC = () => {
           </motion.div>
 
           {/* View all */}
-          <div className="mt-16 flex justify-center">
-            <Link
-              href="/blogs"
-              className="group inline-flex items-center gap-4 rounded-full border border-neutral-300 py-1.5 pl-7 pr-1.5 text-[14px] font-semibold text-neutral-900 transition-all duration-500 hover:border-amber-600 hover:bg-amber-600 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600"
-            >
-              View all articles
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-600 text-white transition-all duration-500 group-hover:rotate-45 group-hover:bg-white group-hover:text-amber-600">
-                <ArrowUpRight className="h-4 w-4" />
-              </span>
-            </Link>
-          </div>
+          {!hideViewAllButton && (
+            <div className="mt-16 flex justify-center">
+              <Link
+                href="/blogs"
+                className="group inline-flex items-center gap-4 rounded-full border border-neutral-300 py-1.5 pl-7 pr-1.5 text-[14px] font-semibold text-neutral-900 transition-all duration-500 hover:border-amber-600 hover:bg-amber-600 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-600"
+              >
+                View all articles
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-600 text-white transition-all duration-500 group-hover:rotate-45 group-hover:bg-white group-hover:text-amber-600">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
+              </Link>
+            </div>
+          )}
         </div>
       </section>
     </MotionConfig>

@@ -27,9 +27,9 @@ export default async function PropertiesPage({ searchParams }: Props) {
   const [groups, projects] = await Promise.all([getFilterOptions(), getProjects(selected)]);
 
   return (
-    <main className="bg-white">
+    <>
       <Globalbanner title="Our Projects" slug="projects" />
-
+    <main className="bg-white">
       <section className="mx-auto max-w-7xl px-4 py-10 sm:py-16">
         <div className="lg:grid lg:grid-cols-[280px_1fr] lg:gap-8">
           <ProjectFilters groups={groups} selected={selected} />
@@ -57,5 +57,6 @@ export default async function PropertiesPage({ searchParams }: Props) {
         </div>
       </section>
     </main>
+    </>
   );
 }
