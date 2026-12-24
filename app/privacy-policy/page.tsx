@@ -252,22 +252,30 @@ function Page() {
                 <span className="font-semibold text-slate-900">Company Name:</span>{' '}
                 RealtyCults
               </p>
-              <p>
-                <span className="font-semibold text-slate-900">Email:</span>{' '}
-                <span className="text-slate-700">[Add Official Email Address]</span>
-              </p>
-              <p>
-                <span className="font-semibold text-slate-900">Phone:</span>{' '}
-                <span className="text-slate-700">[Add Official Contact Number]</span>
-              </p>
-              <p>
-                <span className="font-semibold text-slate-900">Address:</span>{' '}
-                <span className="text-slate-700">[Add Registered or Business Address]</span>
-              </p>
-              <p>
-                <span className="font-semibold text-slate-900">Website:</span>{' '}
-                <span className="text-slate-700">[Add Official Website URL]</span>
-              </p>
+             <p>
+  <span className="font-semibold text-slate-900">Email:</span>{' '}
+  <a href="mailto:info@realtycults.com" className="text-slate-700 hover:underline">
+    info@realtycults.com
+  </a>
+</p>
+<p>
+  <span className="font-semibold text-slate-900">Phone:</span>{' '}
+  <a href="tel:+919205999692" className="text-slate-700 hover:underline">
+    (+91) 9205999692
+  </a>
+</p>
+<p>
+  <span className="font-semibold text-slate-900">Address:</span>{' '}
+  <span className="text-slate-700">
+    C-26, 3rd Floor, Amar Colony Market, Lajpat Nagar 4, New Delhi, Delhi 110024
+  </span>
+</p>
+<p>
+  <span className="font-semibold text-slate-900">Website:</span>{' '}
+  <a href="https://realtycults.com" className="text-slate-700 hover:underline">
+    https://realtycults.com
+  </a>
+</p>
             </div>
 
             <p className="text-sm text-slate-500">

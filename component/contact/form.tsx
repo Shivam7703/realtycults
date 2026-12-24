@@ -24,7 +24,7 @@ export interface ContactFormProps {
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-const DEFAULT_PROJECTS = ["Arvind", "Godrej", "Fortesia", "River Wood", "Not sure yet"];
+const DEFAULT_PROJECTS = ["Commercial Plots", "Residential", "Agriculture Land", "Villa", "Others"];
 
 const DEFAULT_CARD =
   "rounded-[28px] bg-white p-6 shadow-[0_40px_80px_-50px_rgba(0,0,0,0.25)] sm:p-8 lg:p-10";
