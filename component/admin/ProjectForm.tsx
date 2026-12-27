@@ -220,9 +220,8 @@ export default function ProjectForm({ mode, project }: Props) {
           {(groups?.size ?? []).map((o) => (
             <label
               key={o.id}
-              className={`flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm ${
-                sizeIds.includes(o.id) ? "border-indigo-500 bg-indigo-50 text-indigo-700" : "border-gray-300 text-gray-700"
-              }`}
+              className={`flex cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm ${sizeIds.includes(o.id) ? "border-indigo-500 bg-indigo-50 text-indigo-700" : "border-gray-300 text-gray-700"
+                }`}
             >
               <input
                 type="checkbox"
@@ -261,7 +260,7 @@ export default function ProjectForm({ mode, project }: Props) {
             className={inputCls}
             value={developer}
             onChange={(e) => setDeveloper(e.target.value)}
-            placeholder="CITYSPACE"
+            placeholder="Realtycults"
           />
         </div>
       </div>

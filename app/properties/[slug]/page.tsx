@@ -72,8 +72,9 @@ export default async function ProjectDetailPage({ params }: Props) {
     .filter(Boolean);
 
   return (
-    <main className="bg-white">
+    <>
       <Globalbanner title={project.title} slug={`projects / ${project.title}`} />
+    <main className="bg-white">
 
       <section className="mx-auto max-w-6xl px-4 py-10 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-2">
@@ -216,5 +217,6 @@ export default async function ProjectDetailPage({ params }: Props) {
         )}
       </section>
     </main>
+    </>
   );
 }

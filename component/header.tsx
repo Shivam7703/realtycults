@@ -1,9 +1,9 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
-import { ChevronDown, ChevronRight, Grid, Phone, Search, X } from "lucide-react";
+import { ChevronDown, ChevronRight, Grid, Phone, X } from "lucide-react";
 import Image from "next/image";
 import { logo } from "@/assets";
 import { toProjectSlug } from "@/lib/slug";
@@ -49,9 +49,14 @@ const navItems: StaticNavItem[] = [
 const PHONE_DISPLAY = "(+91) 9205999692";
 const PHONE_HREF = "tel:+919205999692";
 
-function getProjectHref(item: { id: number | string; title: string; slug?: string; href?: string }): string {
+function getProjectHref(item: {
+  id: number | string;
+  title: string;
+  slug?: string;
+  href?: string;
+}): string {
   if (item.href) return item.href;
-  const projectSlug =  toProjectSlug(item.title) ??  item.slug;
+  const projectSlug = toProjectSlug(item.title) ?? item.slug;
   return `/properties/${projectSlug}`;
 }
 
@@ -140,17 +145,14 @@ interface HeaderProps {
 /* ------------------------------------------------------------------ */
 const Header: React.FC<HeaderProps> = ({ projectTypes: initialTypes }) => {
   const pathname = usePathname();
-  const router = useRouter();
 
   const [scrolled, setScrolled] = useState(false);
   const [projectsMenuOpen, setProjectsMenuOpen] = useState(false);
   const [activeTypeId, setActiveTypeId] = useState<string | number | null>(null);
 
-  const [searchOpen, setSearchOpen] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
   const [mobileProjectsOpen, setMobileProjectsOpen] = useState(false);
   const [mobileOpenTypeId, setMobileOpenTypeId] = useState<string | number | null>(null);
-  const [query, setQuery] = useState("");
 
   const [projectTypes, setProjectTypes] = useState<HeaderProjectType[]>(initialTypes ?? []);
   const [loadingProjects, setLoadingProjects] = useState(!initialTypes?.length);
@@ -160,7 +162,6 @@ const Header: React.FC<HeaderProps> = ({ projectTypes: initialTypes }) => {
 
   const closeAllMenus = () => {
     setPanelOpen(false);
-    setSearchOpen(false);
     setProjectsMenuOpen(false);
   };
 
@@ -215,7 +216,6 @@ const Header: React.FC<HeaderProps> = ({ projectTypes: initialTypes }) => {
   /* Close menus when route changes */
   useEffect(() => {
     setPanelOpen(false);
-    setSearchOpen(false);
     setProjectsMenuOpen(false);
   }, [pathname]);
 
@@ -227,7 +227,7 @@ const Header: React.FC<HeaderProps> = ({ projectTypes: initialTypes }) => {
     };
   }, [panelOpen]);
 
-  /* Escape closes dropdown, search and panel */
+  /* Escape closes dropdown and panel */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -238,16 +238,7 @@ const Header: React.FC<HeaderProps> = ({ projectTypes: initialTypes }) => {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const submitSearch = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const q = query.trim();
-    if (!q) return;
-    router.push(`/search?q=${encodeURIComponent(q)}`);
-    setSearchOpen(false);
-  };
-
   const selectedType = projectTypes.find((t) => t.id === activeTypeId) ?? projectTypes[0] ?? null;
-  const solid = scrolled || searchOpen;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -256,7 +247,7 @@ const Header: React.FC<HeaderProps> = ({ projectTypes: initialTypes }) => {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, ease: EASE }}
         className={`fixed inset-x-0 top-0 z-50 border-b text-white transition-all duration-500 ${
-          solid
+          scrolled
             ? "border-white/10 bg-neutral-950/80 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl"
             : "border-transparent bg-transparent"
         }`}
@@ -439,7 +430,7 @@ const Header: React.FC<HeaderProps> = ({ projectTypes: initialTypes }) => {
             </nav>
           </div>
 
-          {/* Right: phone, CTA, icons */}
+          {/* Right: phone, CTA, menu icon */}
           <div className="flex items-center gap-4 xl:gap-5">
             <a
               href={PHONE_HREF}
@@ -455,56 +446,11 @@ const Header: React.FC<HeaderProps> = ({ projectTypes: initialTypes }) => {
 
             <QuoteButton />
 
-            <div className="flex items-center gap-3">
-              <IconButton
-                label={searchOpen ? "Close search" : "Open search"}
-                expanded={searchOpen}
-                onClick={() => setSearchOpen((v) => !v)}
-              >
-                {searchOpen ? <X className="h-4 w-4" /> : <Search className="h-4 w-4" />}
-              </IconButton>
-              <IconButton label="Open menu" expanded={panelOpen} onClick={() => setPanelOpen(true)}>
-                <Grid className="h-4 w-4" />
-              </IconButton>
-            </div>
+            <IconButton label="Open menu" expanded={panelOpen} onClick={() => setPanelOpen(true)}>
+              <Grid className="h-4 w-4" />
+            </IconButton>
           </div>
         </div>
-
-        {/* Search drawer */}
-        <AnimatePresence>
-          {searchOpen && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.4, ease: EASE }}
-              className="overflow-hidden border-t border-white/10"
-            >
-              <form
-                onSubmit={submitSearch}
-                className="mx-auto flex max-w-3xl items-center gap-4 px-6 py-6"
-                role="search"
-              >
-                <Search className="h-5 w-5 shrink-0 text-white/50" />
-                <input
-                  type="search"
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search projects, blogs and more"
-                  aria-label="Search the site"
-                  autoFocus
-                  className="w-full bg-transparent text-lg text-white placeholder-white/40 outline-none"
-                />
-                <button
-                  type="submit"
-                  className="rounded-full bg-amber-600 px-5 py-2 text-[13px] font-bold text-white transition-transform duration-300 hover:scale-105"
-                >
-                  Search
-                </button>
-              </form>
-            </motion.div>
-          )}
-        </AnimatePresence>
       </motion.header>
 
       {/* ---------- Side panel (mobile + drawer) ---------- */}

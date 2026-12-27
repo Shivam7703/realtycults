@@ -40,7 +40,6 @@ export function statusBadgeClass(label: string | null | undefined): string {
 
 /** WhatsApp enquiry link. NEXT_PUBLIC_WHATSAPP_NUMBER = country code ke saath, bina + ke (91XXXXXXXXXX) */
 export function whatsappLink(title: string, location?: string | null): string {
-  const number = (process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? '').replace(/\D/g, '');
   const text = `Hi, I am interested in "${title}"${location ? ` (${location})` : ''}. Please share more details.`;
-  return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+  return `https://wa.me/+919205999692?text=${encodeURIComponent(text)}`;
 }
