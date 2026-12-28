@@ -43,8 +43,8 @@ const slides: Slide[] = [
     description:
       "From residential properties to commercial spaces, we help you find the right property to match your needs, preferences and future plans.",
     image: banner3,
-    stat: { value: 260, label: "Successful Projects And Counting" },
-  },
+    stat: { value: 13, label: "Years Of Property Expertise" },
+      },
   {
     id: 2,
     label: "Best Property",
@@ -52,8 +52,8 @@ const slides: Slide[] = [
     description:
       "We focus on identifying suitable residential plots, agricultural land and investment opportunities through clear information and personalised guidance.",
     image: banner2,
-    stat: { value: 18, label: "Design Awards Won" },
-  },
+    stat: { value: 190, label: "Property Opportunities" },
+    },
   {
     id: 3,
     label: "Timeless luxury",
@@ -61,12 +61,10 @@ const slides: Slide[] = [
     description:
       "Whether you are buying, selling or investing, we provide assistance at every step to help you make informed and confident property decisions.",
     image: banner1,
-    stat: { value: 12, label: "Years Of Studio Experience" },
-  },
+    stat: { value: 260, label: "Happy Clients" },  },
 ];
 
-const specs = ["Tech Specifications", "Design Project", "3D Visualisation"];
-
+const specs = ["Residential Plots", "Agricultural Land", "Investment Guidance"];
 /* ------------------------------------------------------------------ */
 /*  Motion variants (one orchestrated sequence per slide change)       */
 /* ------------------------------------------------------------------ */
